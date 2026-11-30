@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Descubre el ciclo de FP de Mecatrónica Industrial: automatización, robótica y mantenimiento de sistemas industriales.">
+  <title>FP Mecatrónica Industrial | Da forma a la industria</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #101a2b;
+      --muted: #627087;
+      --paper: #f7f8fa;
+      --white: #fff;
+      --lime: #c6f36a;
+      --blue: #5275f5;
+      --line: #e4e8ef;
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(16, 26, 43, .12);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: sticky; z-index: 20; top: 0; background: rgba(16, 26, 43, .96); color: white; backdrop-filter: blur(14px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px; color: var(--ink); background: var(--lime); font-size: 19px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #d3dae7; font-size: 14px; }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-cta, .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 0; border-radius: 999px; padding: 13px 20px; font-weight: 750; transition: transform .2s, background .2s; cursor: pointer; }
+    .nav-cta { color: var(--ink); background: var(--lime); font-size: 13px; }
+    .button:hover, .nav-cta:hover { transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 1px solid #536075; background: transparent; color: white; border-radius: 10px; padding: 8px 11px; cursor: pointer; }
+    .hero { position: relative; overflow: hidden; color: white; background: var(--ink); }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 520px; height: 520px; top: -310px; right: 7%; border: 1px solid rgba(198,243,106,.18); box-shadow: 0 0 0 55px rgba(198,243,106,.025), 0 0 0 110px rgba(198,243,106,.025); }
+    .hero::after { width: 360px; height: 360px; right: -120px; bottom: -240px; background: rgba(82,117,245,.28); filter: blur(3px); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.07fr .93fr; align-items: center; gap: 48px; min-height: 610px; padding-block: 78px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+    h1 { max-width: 650px; margin: 20px 0; font-size: clamp(44px, 6vw, 72px); letter-spacing: -.065em; line-height: .99; }
+    h1 span { color: var(--lime); }
+    .hero-copy { max-width: 540px; color: #c3ccda; font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+    .button-primary { background: var(--lime); color: var(--ink); }
+    .button-outline { border: 1px solid #566176; color: white; background: transparent; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 34px; color: #d3dae7; font-size: 13px; }
+    .avatars { display: flex; padding-left: 5px; }
+    .avatar { display: grid; place-items: center; width: 30px; height: 30px; margin-left: -5px; border: 2px solid var(--ink); border-radius: 50%; background: #dce5f4; color: var(--ink); font-size: 10px; font-weight: 800; }
+    .hero-art { position: relative; display: grid; place-items: center; min-height: 405px; }
+    .orbit { position: absolute; width: min(100%, 410px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; inset: 34px; }
+    .orbit::after { inset: 77px; }
+    .machine-card { position: relative; z-index: 1; width: min(100%, 370px); min-height: 335px; padding: 25px; border: 1px solid rgba(255,255,255,.14); border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035)); box-shadow: 0 30px 80px rgba(0,0,0,.24); transform: rotate(2deg); }
+    .card-label { display: flex; justify-content: space-between; align-items: center; color: #d0d7e3; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .status { display: inline-flex; align-items: center; gap: 6px; color: var(--lime); letter-spacing: 0; text-transform: none; }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    .machine-icon { display: grid; place-items: center; min-height: 210px; color: var(--lime); }
+    .machine-icon svg { width: 205px; max-width: 90%; filter: drop-shadow(0 10px 24px rgba(198,243,106,.14)); }
+    .card-bottom { display: flex; justify-content: space-between; align-items: end; border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; color: #d0d7e3; font-size: 12px; }
+    .card-bottom strong { display: block; color: white; font-size: 18px; }
+    .float-tag { position: absolute; z-index: 2; padding: 11px 15px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: #1d2a3e; box-shadow: var(--shadow); font-size: 12px; font-weight: 700; }
+    .tag-one { top: 15%; right: 0; color: var(--lime); }
+    .tag-two { bottom: 13%; left: -4px; color: white; }
+    .stats { position: relative; z-index: 2; margin-top: -1px; background: white; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 27px; }
+    .stat { padding-inline: 25px; border-right: 1px solid var(--line); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; font-size: 20px; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    section { padding-block: 100px; }
+    .section-heading { max-width: 670px; margin-bottom: 42px; }
+    .section-kicker { color: #5875d9; font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin: 11px 0 13px; font-size: clamp(32px, 4vw, 48px); letter-spacing: -.055em; line-height: 1.08; }
+    .section-heading p, .muted { color: var(--muted); }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .feature { min-height: 230px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: white; transition: transform .2s, box-shadow .2s; }
+    .feature:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .feature-icon { display: grid; place-items: center; width: 47px; height: 47px; margin-bottom: 25px; border-radius: 14px; background: #eff3ff; font-size: 22px; }
+    .feature h3 { margin: 0 0 7px; font-size: 18px; letter-spacing: -.03em; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+    .dark-section { color: white; background: var(--ink); }
+    .dark-section .section-kicker { color: var(--lime); }
+    .dark-section .section-heading p { color: #bac4d3; }
+    .path-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 70px; }
+    .path-intro { position: sticky; top: 115px; }
+    .path-intro p { color: #bac4d3; }
+    .path-list { display: grid; gap: 13px; }
+    .path-item { display: grid; grid-template-columns: 54px 1fr; gap: 19px; padding: 22px; border: 1px solid #344156; border-radius: 18px; background: #172439; }
+    .path-number { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 14px; background: rgba(198,243,106,.12); color: var(--lime); font-weight: 800; }
+    .path-item h3 { margin: 1px 0 5px; font-size: 17px; }
+    .path-item p { margin: 0; color: #bac4d3; font-size: 14px; }
+    .jobs-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+    .jobs-visual { position: relative; display: grid; place-items: center; min-height: 350px; overflow: hidden; border-radius: 28px; background: linear-gradient(135deg, #dce5ff, #edf5d9); }
+    .jobs-visual .big-gear { font-size: 150px; filter: drop-shadow(0 20px 20px rgba(16,26,43,.13)); }
+    .jobs-visual .small-gear { position: absolute; right: 20%; bottom: 15%; font-size: 75px; }
+    .job-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .job-tags span { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: white; font-size: 13px; font-weight: 650; }
+    .enroll { padding-block: 86px; background: #edf2ff; }
+    .enroll-box { display: grid; grid-template-columns: 1fr .9fr; gap: 50px; align-items: center; padding: 43px; border-radius: 28px; background: white; box-shadow: var(--shadow); }
+    .enroll-box h2 { font-size: clamp(31px, 4vw, 43px); }
+    .enroll-box p { color: var(--muted); }
+    .form { display: grid; gap: 13px; }
+    .form label { display: grid; gap: 6px; color: #38455a; font-size: 12px; font-weight: 750; }
+    .form input, .form select { width: 100%; padding: 13px 14px; border: 1px solid #dce2eb; border-radius: 11px; outline: none; background: white; color: var(--ink); }
+    .form input:focus, .form select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(82,117,245,.12); }
+    .form .button { width: 100%; margin-top: 3px; background: var(--ink); color: white; }
+    .form-note { margin: 0; color: var(--muted); font-size: 11px; }
+    .form-message { min-height: 20px; margin: 0; color: #287c48; font-size: 13px; font-weight: 700; }
+    footer { padding-block: 30px; background: var(--ink); color: #c3ccda; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 12px; }
+    .footer-row a { color: var(--lime); }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; padding-block: 65px 55px; }
+      .hero-art { min-height: 350px; }
+      .machine-card { min-height: 310px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .path-grid, .jobs-layout, .enroll-box { grid-template-columns: 1fr; gap: 35px; }
+      .path-intro { position: static; }
+      .enroll-box { padding: 32px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 34px, 1120px); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 68px; right: 0; left: 0; padding: 18px 24px 22px; flex-direction: column; align-items: stretch; gap: 0; background: var(--ink); border-top: 1px solid #344156; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; }
+      .hero-grid { min-height: auto; padding-block: 55px 45px; }
+      h1 { font-size: clamp(43px, 13vw, 62px); }
+      .hero-copy { font-size: 15px; }
+      .hero-art { min-height: 320px; }
+      .machine-card { width: 91%; min-height: 290px; padding: 19px; }
+      .machine-icon { min-height: 175px; }
+      .machine-icon svg { width: 170px; }
+      .tag-one { right: -2px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 22px; padding-block: 24px; }
+      .stat { padding-inline: 15px; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:first-child, .stat:nth-child(3) { padding-left: 0; }
+      section { padding-block: 72px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+      .path-item { grid-template-columns: 44px 1fr; gap: 13px; padding: 17px; }
+      .path-number { width: 40px; height: 40px; }
+      .jobs-visual { min-height: 260px; }
+      .jobs-visual .big-gear { font-size: 120px; }
+      .enroll { padding-block: 60px; }
+      .enroll-box { padding: 25px 20px; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Mecatrónica, volver al inicio"><span class="brand-mark">⚙</span><span>MECA<span style="color:var(--lime)">TRÓNICA</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#ciclo">El ciclo</a><a href="#aprendizaje">Qué aprenderás</a><a href="#salidas">Salidas</a>
+      </div>
+      <a class="nav-cta" href="#solicitud">Pide información <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Formación profesional · Grado superior</span>
+          <h1>La industria del futuro <span>se construye contigo.</span></h1>
+          <p class="hero-copy">Aprende a diseñar, instalar y mantener sistemas mecatrónicos. Une mecánica, electricidad y automatización para hacer que las ideas se muevan.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#solicitud">Quiero saber más <span aria-hidden="true">→</span></a><a class="button button-outline" href="#aprendizaje">Explorar el ciclo</a></div>
+          <div class="hero-note"><div class="avatars" aria-hidden="true"><span class="avatar">M</span><span class="avatar">A</span><span class="avatar">L</span></div><span>Aprendizaje práctico para un sector que no para.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Ilustración de un brazo robótico industrial">
+          <div class="orbit"></div>
+          <div class="machine-card">
+            <div class="card-label"><span>Control de sistemas</span><span class="status">En marcha</span></div>
+            <div class="machine-icon">
+              <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brazo robótico estilizado">
+                <path d="M45 178h130M75 178v-15h70v15M93 163l13-42 35 10 18-34" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="m127 119 14-37 29 11-11 38M158 93l15-25 19 9-12 25" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="106" cy="121" r="13" fill="#101a2b" stroke="currentColor" stroke-width="8"/><circle cx="142" cy="82" r="12" fill="#101a2b" stroke="currentColor" stroke-width="8"/>
+                <path d="M178 68l10-17m-3 27 19-4" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M58 67h38M58 82h25" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+              </svg>
+            </div>
+            <div class="card-bottom"><div><strong>4 disciplinas</strong>en un mismo perfil</div><div style="font-size:22px;color:var(--lime)">↗</div></div>
+          </div>
+          <div class="float-tag tag-one">⌁ Automatización</div><div class="float-tag tag-two">✳ Mecánica + electrónica</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><strong>2 años</strong><span>Formación de grado superior</span></div>
+        <div class="stat"><strong>Enfoque práctico</strong><span>Taller, proyectos y tecnología</span></div>
+        <div class="stat"><strong>Perfil multidisciplinar</strong><span>Máquinas, control y sistemas</span></div>
+        <div class="stat"><strong>Industria 4.0</strong><span>Competencias para evolucionar</span></div>
+      </div>
+    </div>
+
+    <section id="ciclo">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">El ciclo</span><h2>Entiende cómo funciona. Aprende a mejorarlo.</h2><p>La Mecatrónica Industrial combina varias especialidades para que puedas abordar sistemas complejos de principio a fin: desde el montaje hasta la puesta en marcha y el mantenimiento.</p></div>
+        <div class="features-grid" id="aprendizaje">
+          <article class="feature"><div class="feature-icon">⚙️</div><h3>Mecánica industrial</h3><p>Interpreta conjuntos mecánicos, participa en su montaje y comprende cómo se relacionan sus componentes.</p></article>
+          <article class="feature"><div class="feature-icon">⚡</div><h3>Electricidad y electrónica</h3><p>Trabaja con instalaciones, cuadros y componentes eléctricos que dan energía y control a las máquinas.</p></article>
+          <article class="feature"><div class="feature-icon">⌘</div><h3>Automatización</h3><p>Descubre sensores, sistemas de control y programación para coordinar procesos industriales.</p></article>
+          <article class="feature"><div class="feature-icon">🤖</div><h3>Robótica industrial</h3><p>Conoce equipos robotizados y aprende a integrarlos en líneas y células de producción.</p></article>
+          <article class="feature"><div class="feature-icon">🛠️</div><h3>Mantenimiento</h3><p>Desarrolla criterio para revisar equipos, anticiparte a incidencias y recuperar su funcionamiento.</p></article>
+          <article class="feature"><div class="feature-icon">▦</div><h3>Proyectos industriales</h3><p>Conecta conocimientos y seguridad para planificar, documentar y poner en marcha soluciones reales.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section">
+      <div class="container path-grid">
+        <div class="path-intro"><span class="section-kicker">Tu recorrido</span><h2>De la curiosidad a la puesta en marcha.</h2><p>Avanza paso a paso: primero comprende los sistemas, después integra sus tecnologías y, finalmente, ponlas a trabajar en proyectos y entornos profesionales.</p><a class="button button-primary" href="#solicitud">Consultar el programa <span aria-hidden="true">→</span></a></div>
+        <div class="path-list">
+          <article class="path-item"><span class="path-number">01</span><div><h3>Aprende los fundamentos</h3><p>Planos, componentes, instalaciones y principios de funcionamiento de equipos industriales.</p></div></article>
+          <article class="path-item"><span class="path-number">02</span><div><h3>Integra las tecnologías</h3><p>Relaciona mecánica, electricidad, automatización y control en un mismo sistema.</p></div></article>
+          <article class="path-item"><span class="path-number">03</span><div><h3>Practica y resuelve</h3><p>Aplica lo aprendido en actividades de montaje, diagnóstico y mejora de equipos.</p></div></article>
+          <article class="path-item"><span class="path-number">04</span><div><h3>Da el salto profesional</h3><p>Prepárate para incorporarte al sector o continuar especializándote en nuevas tecnologías.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="salidas">
+      <div class="container jobs-layout">
+        <div class="jobs-visual" aria-hidden="true"><span class="big-gear">⚙</span><span class="small-gear">⚙</span></div>
+        <div><span class="section-kicker">Un sector en movimiento</span><h2>Muchas piezas. Un perfil que las conecta.</h2><p class="muted">La formación en mecatrónica puede abrirte camino en empresas industriales, de mantenimiento, montaje y automatización. Las funciones concretas dependen de tu experiencia y del puesto.</p><div class="job-tags"><span>Montaje industrial</span><span>Mantenimiento</span><span>Automatización</span><span>Robótica</span><span>Producción</span><span>Servicio técnico</span></div></div>
+      </div>
+    </section>
+
+    <section class="enroll" id="solicitud">
+      <div class="container enroll-box">
+        <div><span class="section-kicker">Da el primer paso</span><h2>¿Te imaginas trabajando con la tecnología que mueve el mundo?</h2><p>Déjanos tus datos y te orientaremos sobre el ciclo, el acceso y las opciones de formación. Esta demo no envía información a ningún servidor.</p></div>
+        <form class="form" id="info-form">
+          <label for="nombre">Nombre<input id="nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required></label>
+          <label for="email">Correo electrónico<input id="email" name="email" type="email" placeholder="nombre@ejemplo.com" autocomplete="email" required></label>
+          <label for="interes">¿Qué te interesa más?<select id="interes" name="interes"><option>Conocer el ciclo</option><option>Salidas profesionales</option><option>Requisitos de acceso</option><option>Modalidad y matrícula</option></select></label>
+          <button class="button" type="submit">Solicitar información <span aria-hidden="true">→</span></button>
+          <p class="form-note">Al enviar, aceptas que esta demostración solo muestre una confirmación local.</p>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-row"><a class="brand" href="#inicio"><span class="brand-mark">⚙</span><span>MECA<span style="color:var(--lime)">TRÓNICA</span></span></a><span>Landing de muestra · FP Mecatrónica Industrial · <span id="year"></span></span><a href="#inicio">Volver arriba ↑</a></div></footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
+      navLinks.classList.toggle('open', !isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menú');
+      });
+    });
+
+    document.querySelector('#info-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const nombre = document.querySelector('#nombre').value.trim();
+      document.querySelector('#form-message').textContent = `¡Gracias, ${nombre}! Tu solicitud de prueba está lista.`;
+      event.currentTarget.reset();
+    });
+
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
